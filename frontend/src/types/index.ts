@@ -3,7 +3,9 @@ export interface User {
   username: string;
   name: string;
   isAdmin: boolean;
-  giftRequest?: string;
+  giftRequest?: string | null;
+  giftLink?: string | null;
+  giftImage?: string | null;
   createdAt?: string;
 }
 
@@ -33,7 +35,9 @@ export interface GroupMember {
     id: string;
     name: string;
     username: string;
-    giftRequest?: string;
+    giftRequest?: string | null;
+    giftLink?: string | null;
+    giftImage?: string | null;
   };
 }
 
@@ -48,7 +52,9 @@ export interface Assignment {
     id: string;
     name: string;
     email: string;
-    giftRequest?: string;
+    giftRequest?: string | null;
+    giftLink?: string | null;
+    giftImage?: string | null;
   };
   group: {
     id: string;

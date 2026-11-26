@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { assignments, groups } from '../api';
 import { Assignment, Group } from '../types';
-import { Gift, Users, Calendar, DollarSign } from 'lucide-react';
+import { Gift, Users, DollarSign } from 'lucide-react';
+import WishlistView, { hasWishlist } from '../components/WishlistView';
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -62,12 +63,14 @@ export default function DashboardPage() {
                 {assignment.group.budget && ` • Presupuesto: $${assignment.group.budget}`}
               </div>
               
-              {assignment.receiver.giftRequest ? (
+              {hasWishlist(assignment.receiver.giftRequest, assignment.receiver.giftLink, assignment.receiver.giftImage) ? (
                 <div className="assignment-wishlist">
                   <div className="assignment-wishlist-title">Su Lista de Deseos</div>
-                  <div className="assignment-wishlist-content">
-                    {assignment.receiver.giftRequest}
-                  </div>
+                  <WishlistView
+                    text={assignment.receiver.giftRequest}
+                    link={assignment.receiver.giftLink}
+                    image={assignment.receiver.giftImage}
+                  />
                 </div>
               ) : (
                 <div className="assignment-wishlist">

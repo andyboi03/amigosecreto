@@ -8,7 +8,7 @@ export default function AdminGroupDetailPage() {
   const { id } = useParams<{ id: string }>();
   const [group, setGroup] = useState<Group | null>(null);
   const [allUsers, setAllUsers] = useState<User[]>([]);
-  const [groupAssignments, setGroupAssignments] = useState<Assignment[]>([]);
+  const [_groupAssignments, setGroupAssignments] = useState<Assignment[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [showAddMemberModal, setShowAddMemberModal] = useState(false);

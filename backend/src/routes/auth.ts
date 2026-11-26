@@ -1,7 +1,7 @@
 import { Router, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import { z } from 'zod';
-import { prisma } from '../index.js';
+import { prisma } from '../db.js';
 import { authenticateToken, generateToken, AuthRequest } from '../middleware/auth.js';
 
 const router = Router();
@@ -87,6 +87,8 @@ router.post('/login', async (req, res) => {
         name: user.name,
         isAdmin: user.isAdmin,
         giftRequest: user.giftRequest,
+        giftLink: user.giftLink,
+        giftImage: user.giftImage,
       },
     });
   } catch (error) {
@@ -109,6 +111,8 @@ router.get('/me', authenticateToken, async (req: AuthRequest, res: Response) => 
         name: true,
         isAdmin: true,
         giftRequest: true,
+        giftLink: true,
+        giftImage: true,
       },
     });
 

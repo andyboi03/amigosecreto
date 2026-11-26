@@ -1,5 +1,5 @@
 import { Router, Response } from 'express';
-import { prisma } from '../index.js';
+import { prisma } from '../db.js';
 import { authenticateToken, requireAdmin, AuthRequest } from '../middleware/auth.js';
 
 const router = Router();
@@ -16,6 +16,8 @@ router.get('/my-assignments', authenticateToken, async (req: AuthRequest, res: R
             name: true,
             username: true,
             giftRequest: true,
+            giftLink: true,
+            giftImage: true,
           },
         },
         group: {

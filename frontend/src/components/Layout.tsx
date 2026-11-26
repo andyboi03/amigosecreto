@@ -1,6 +1,6 @@
 import { Outlet, NavLink, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Gift, Home, User, Users, FolderKanban, LogOut } from 'lucide-react';
+import { Home, User, Users, FolderKanban, LogOut } from 'lucide-react';
 
 export default function Layout() {
   const { user, logout } = useAuth();

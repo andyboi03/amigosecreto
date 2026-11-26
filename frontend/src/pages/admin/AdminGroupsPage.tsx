@@ -29,7 +29,7 @@ export default function AdminGroupsPage() {
 
   const loadGroups = async () => {
     try {
-      const data = await groupsApi.getAll();
+      const data = await groupsApi.getAllAdmin();
       setGroupsList(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Error al cargar grupos');

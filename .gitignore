@@ -1,0 +1,6 @@
+backend/uploads/
+backend/data-export/
+.env
+backend/.env
+frontend/.env
+node_modules

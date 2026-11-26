@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import { users as usersApi } from '../../api';
 import { User } from '../../types';
 import { useAuth } from '../../context/AuthContext';
-import { Shield, ShieldOff, Trash2, UserPlus } from 'lucide-react';
+import { Shield, ShieldOff, Trash2 } from 'lucide-react';
+import WishlistView, { hasWishlist } from '../../components/WishlistView';
 
 export default function AdminUsersPage() {
   const { user: currentUser } = useAuth();
@@ -93,8 +94,17 @@ export default function AdminUsersPage() {
                     <span className="badge badge-inactive">Miembro</span>
                   )}
                 </td>
-                <td style={{ maxWidth: '200px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                  {user.giftRequest || <span style={{ color: 'var(--color-text-muted)' }}>No definida</span>}
+                <td style={{ maxWidth: '280px' }}>
+                  {hasWishlist(user.giftRequest, user.giftLink, user.giftImage) ? (
+                    <WishlistView
+                      text={user.giftRequest}
+                      link={user.giftLink}
+                      image={user.giftImage}
+                      compact
+                    />
+                  ) : (
+                    <span style={{ color: 'var(--color-text-muted)' }}>No definida</span>
+                  )}
                 </td>
                 <td>
                   <div className="actions">

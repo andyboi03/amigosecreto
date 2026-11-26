@@ -48,10 +48,34 @@ export const auth = {
 export const users = {
   getAll: () => fetchApi<User[]>('/users'),
 
-  updateGiftRequest: (giftRequest: string) =>
+  updateGiftRequest: (giftRequest: string, giftLink: string) =>
     fetchApi<User>('/users/gift-request', {
       method: 'PATCH',
-      body: JSON.stringify({ giftRequest }),
+      body: JSON.stringify({ giftRequest, giftLink }),
+    }),
+
+  uploadGiftImage: async (file: File) => {
+    const token = localStorage.getItem('token');
+    const body = new FormData();
+    body.append('image', file);
+
+    const response = await fetch(`${API_BASE}/users/gift-image`, {
+      method: 'POST',
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+      body,
+    });
+
+    if (!response.ok) {
+      const error = await response.json().catch(() => ({ error: 'Request failed' }));
+      throw new Error(error.error || 'Request failed');
+    }
+
+    return response.json() as Promise<User>;
+  },
+
+  deleteGiftImage: () =>
+    fetchApi<User>('/users/gift-image', {
+      method: 'DELETE',
     }),
 
   toggleAdmin: (userId: string, isAdmin: boolean) =>
@@ -69,6 +93,8 @@ export const users = {
 // Groups
 export const groups = {
   getAll: () => fetchApi<Group[]>('/groups'),
+
+  getAllAdmin: () => fetchApi<Group[]>('/groups/all'),
 
   getOne: (id: string) => fetchApi<Group>(`/groups/${id}`),
 

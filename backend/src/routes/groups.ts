@@ -1,6 +1,6 @@
 import { Router, Response } from 'express';
 import { z } from 'zod';
-import { prisma } from '../index.js';
+import { prisma } from '../db.js';
 import { authenticateToken, requireAdmin, AuthRequest } from '../middleware/auth.js';
 
 const router = Router();
@@ -23,53 +23,59 @@ const addMemberSchema = z.object({
   userId: z.string().uuid(),
 });
 
-// Get all groups (admin sees all, users see their own)
+// Groups the current user belongs to
 router.get('/', authenticateToken, async (req: AuthRequest, res: Response) => {
   try {
-    let groups;
-
-    if (req.isAdmin) {
-      groups = await prisma.group.findMany({
-        include: {
-          members: {
-            include: {
-              user: {
-                select: { id: true, name: true, username: true },
-              },
+    const groups = await prisma.group.findMany({
+      where: {
+        members: {
+          some: { userId: req.userId },
+        },
+      },
+      include: {
+        members: {
+          include: {
+            user: {
+              select: { id: true, name: true, username: true },
             },
           },
-          _count: {
-            select: { members: true, assignments: true },
-          },
         },
-        orderBy: { createdAt: 'desc' },
-      });
-    } else {
-      groups = await prisma.group.findMany({
-        where: {
-          members: {
-            some: { userId: req.userId },
-          },
+        _count: {
+          select: { members: true },
         },
-        include: {
-          members: {
-            include: {
-              user: {
-                select: { id: true, name: true, username: true },
-              },
-            },
-          },
-          _count: {
-            select: { members: true },
-          },
-        },
-        orderBy: { createdAt: 'desc' },
-      });
-    }
+      },
+      orderBy: { createdAt: 'desc' },
+    });
 
     res.json(groups);
   } catch (error) {
     console.error('Get groups error:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
+// Every group (admin management only). Must stay above /:id.
+router.get('/all', authenticateToken, requireAdmin, async (req: AuthRequest, res: Response) => {
+  try {
+    const groups = await prisma.group.findMany({
+      include: {
+        members: {
+          include: {
+            user: {
+              select: { id: true, name: true, username: true },
+            },
+          },
+        },
+        _count: {
+          select: { members: true, assignments: true },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+
+    res.json(groups);
+  } catch (error) {
+    console.error('Get all groups error:', error);
     res.status(500).json({ error: 'Internal server error' });
   }
 });
@@ -85,7 +91,7 @@ router.get('/:id', authenticateToken, async (req: AuthRequest, res: Response) =>
         members: {
           include: {
             user: {
-              select: { id: true, name: true, username: true, giftRequest: true },
+              select: { id: true, name: true, username: true, giftRequest: true, giftLink: true, giftImage: true },
             },
           },
         },
