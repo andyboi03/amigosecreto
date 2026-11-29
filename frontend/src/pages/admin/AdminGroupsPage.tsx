@@ -133,9 +133,24 @@ export default function AdminGroupsPage() {
               <div className="group-meta">
                 <div className="group-meta-item">
                   <Users size={16} />
-                  <span>{group._count?.members || 0} miembros</span>
+                  <span>{group._count?.members || group.members?.length || 0} miembros</span>
                 </div>
               </div>
+
+              {group.members && group.members.length > 0 && (
+                <div className="member-list">
+                  {group.members.map((member) => (
+                    <div key={member.id} className="member-item">
+                      <div className="member-info">
+                        <div>
+                          <div className="member-name">{member.user.name}</div>
+                          <div className="member-email">@{member.user.username}</div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               <div className="group-card-actions">
                 <Link to={`/admin/groups/${group.id}`} className="btn btn-secondary btn-sm" style={{ flex: 1 }}>

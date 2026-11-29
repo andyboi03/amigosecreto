@@ -1,13 +1,14 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { assignments, groups } from '../api';
 import { Assignment, Group } from '../types';
-import { Gift, Users, DollarSign } from 'lucide-react';
+import { Gift, Users, DollarSign, UserPlus } from 'lucide-react';
 import WishlistView, { hasWishlist } from '../components/WishlistView';
 
 export default function DashboardPage() {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
   const [myAssignments, setMyAssignments] = useState<Assignment[]>([]);
   const [myGroups, setMyGroups] = useState<Group[]>([]);
   const [loading, setLoading] = useState(true);
@@ -41,13 +42,26 @@ export default function DashboardPage() {
 
   return (
     <div>
-      <div className="page-header">
-        <h1 className="page-title">¡Hola, {user?.name?.split(' ')[0]}! 👋</h1>
-        <p className="page-subtitle">
-          {myAssignments.length > 0
-            ? '¡Aquí está a quién le regalarás este año!'
-            : 'Tu asignación secreta aparecerá aquí una vez que se haga el sorteo.'}
-        </p>
+      <div className="page-header flex-between" style={{ alignItems: 'flex-start', gap: '1rem' }}>
+        <div>
+          <h1 className="page-title">¡Hola, {user?.name?.split(' ')[0]}! 👋</h1>
+          <p className="page-subtitle">
+            {myAssignments.length > 0
+              ? '¡Aquí está a quién le regalarás este año!'
+              : 'Tu asignación secreta aparecerá aquí una vez que se haga el sorteo.'}
+          </p>
+        </div>
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={() => {
+            logout();
+            navigate('/register');
+          }}
+        >
+          <UserPlus size={18} />
+          Crear perfil
+        </button>
       </div>
 
       {/* Asignaciones */}
@@ -127,6 +141,21 @@ export default function DashboardPage() {
                   </div>
                 )}
               </div>
+
+              {group.members && group.members.length > 0 && (
+                <div className="member-list">
+                  {group.members.map((member) => (
+                    <div key={member.id} className="member-item">
+                      <div className="member-info">
+                        <div>
+                          <div className="member-name">{member.user.name}</div>
+                          <div className="member-email">@{member.user.username}</div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           ))}
         </div>

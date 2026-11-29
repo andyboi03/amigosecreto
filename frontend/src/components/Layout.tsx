@@ -1,6 +1,6 @@
 import { Outlet, NavLink, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Home, User, Users, FolderKanban, LogOut } from 'lucide-react';
+import { Home, User, Users, FolderKanban, LogOut, UserPlus } from 'lucide-react';
 
 export default function Layout() {
   const { user, logout } = useAuth();
@@ -9,6 +9,11 @@ export default function Layout() {
   const handleLogout = () => {
     logout();
     navigate('/login');
+  };
+
+  const goCreateProfile = () => {
+    logout();
+    navigate('/register');
   };
 
   const getInitials = (name: string) => {
@@ -24,6 +29,11 @@ export default function Layout() {
         </Link>
 
         <nav className="sidebar-nav">
+          <button type="button" className="nav-link" onClick={goCreateProfile}>
+            <UserPlus className="nav-link-icon" />
+            <span>Crear perfil</span>
+          </button>
+
           <NavLink to="/dashboard" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
             <Home className="nav-link-icon" />
             <span>Inicio</span>

@@ -5,7 +5,7 @@ import { groups } from '../api';
 import { Plus, Users, ArrowRight, Sparkles } from 'lucide-react';
 
 export default function WelcomePage() {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<'create' | 'join'>('create');
   
@@ -129,7 +129,9 @@ export default function WelcomePage() {
                 placeholder="ej. 500"
                 value={groupBudget}
                 onChange={(e) => setGroupBudget(e.target.value)}
+                onWheel={(e) => e.currentTarget.blur()}
                 min="0"
+                step="1"
               />
             </div>
 
@@ -165,6 +167,17 @@ export default function WelcomePage() {
             </button>
           </form>
         )}
+
+        <button
+          type="button"
+          className="btn btn-secondary btn-block"
+          onClick={() => {
+            logout();
+            navigate('/register');
+          }}
+        >
+          Crear otro perfil
+        </button>
 
         <button className="btn btn-ghost welcome-skip" onClick={handleSkip}>
           Saltar por ahora

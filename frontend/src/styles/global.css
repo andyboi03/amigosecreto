@@ -394,6 +394,15 @@ textarea.form-input {
   transition: all 0.2s;
 }
 
+button.nav-link {
+  width: 100%;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
 .nav-link:hover {
   background: var(--color-bg-tertiary);
   color: var(--color-text-primary);

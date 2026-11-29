@@ -21,8 +21,8 @@ export default function RegisterPage() {
       return;
     }
 
-    if (password.length < 6) {
-      setError('La contraseña debe tener al menos 6 caracteres');
+    if (password.length < 4) {
+      setError('La contraseña debe tener al menos 4 caracteres');
       return;
     }
 
@@ -94,7 +94,7 @@ export default function RegisterPage() {
               id="password"
               type="password"
               className="form-input"
-              placeholder="Mín. 6 caracteres"
+              placeholder="Mín. 4 caracteres"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
