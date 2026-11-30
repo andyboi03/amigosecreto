@@ -10,7 +10,7 @@
       "entrypoint": "dist/index.js",
       "functions": {
         "dist/index.js": {
-          "includeFiles": "node_modules/{.prisma,@prisma/client}/**"
+          "includeFiles": "node_modules/**"
         }
       }
     }
