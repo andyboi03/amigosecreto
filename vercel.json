@@ -7,7 +7,8 @@
     "backend": {
       "root": "backend/",
       "framework": "express",
-      "entrypoint": "src/index.ts"
+      "entrypoint": "dist/index.js",
+      "includeFiles": "node_modules/.prisma/**,node_modules/@prisma/client/**"
     }
   },
   "rewrites": [
