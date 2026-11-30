@@ -9,8 +9,8 @@
       "framework": "express",
       "entrypoint": "dist/index.js",
       "functions": {
-        "dist/index.js": {
-          "includeFiles": "node_modules/**"
+        "**/*": {
+          "includeFiles": "node_modules/.prisma/client/**"
         }
       }
     }
